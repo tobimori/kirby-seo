@@ -1,10 +1,8 @@
 <?php
 
 use Kirby\Cms\App;
-use Kirby\Toolkit\A;
 use Kirby\Toolkit\I18n;
 use Kirby\Toolkit\Str;
-use tobimori\Seo\Meta;
 use tobimori\Seo\Seo;
 
 return function (App $kirby) {
@@ -22,24 +20,18 @@ return function (App $kirby) {
 		]
 	];
 
-	$page = Meta::currentPage();
 	foreach (Seo::option('robots.types') as $robots) {
 		$upper = Str::ucfirst($robots);
 
 		$fields["robots{$upper}"] = [
 			'label' => "seo.fields.robots.{$robots}.label",
-			'type' => 'toggles',
+			'type' => 'seo-robots',
 			'help' => "seo.fields.robots.{$robots}.help",
-			'width' => '1/2',
+			'width' => '1/1',
 			'default' => 'default',
 			'reset' => false,
 			'options' => [
-				'default' => $page
-					? A::join([
-						I18n::translate('seo.common.default'),
-						$page->metadata()->get("robots{$upper}", ['fields'])->toBool() ? I18n::translate('seo.common.yes') : I18n::translate('seo.common.no')
-					], ' ')
-					: I18n::translate('seo.common.default'),
+				'default' => I18n::translate('seo.fields.robots.default'),
 				'true' => I18n::translate('seo.common.yes'),
 				'false' => I18n::translate('seo.common.no')
 			]

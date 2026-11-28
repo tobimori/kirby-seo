@@ -4,7 +4,7 @@ use Kirby\Cms\App;
 
 return function (App $kirby) {
 	$blueprint = [
-		'type' => 'files',
+		'type' => 'filepicker',
 		'multiple' => false,
 		'uploads' => [],
 		'query' => 'model.images'

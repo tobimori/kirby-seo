@@ -5,7 +5,6 @@ namespace tobimori\Seo\Audit;
 use Kirby\Cms\App;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
-use Kirby\Content\Field;
 use tobimori\Seo\AltText;
 
 /**
@@ -115,7 +114,6 @@ class Images
 	 */
 	public function altText(array $entry): AltText
 	{
-		/** @var Field $field */
 		$field = $entry['model']->content()->get($entry['field']);
 		/** @var string|null $value */
 		$value = $field->value();

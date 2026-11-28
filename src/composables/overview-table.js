@@ -1,4 +1,5 @@
-import { computed, onBeforeUnmount, onMounted, ref, watch, usePanel, useHelpers } from "kirbyuse"
+import { usePanel, usePanelEvent, useHelpers } from "kirbyuse"
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 
 import { fetchSseStream } from "../helpers/ai-stream.js"
 
@@ -429,7 +430,7 @@ export function useOverviewTable(props, { endpoint, storageKey, applyPending, ai
 			component: "k-remove-dialog",
 			props: {
 				size: "medium",
-				text: panel.t(`seo.overview.changes.discard.confirm.${scope.value}`, {
+				text: panel.th(`seo.overview.changes.discard.confirm.${scope.value}`, {
 					count: items.length
 				}),
 				submitButton: { theme: "notice", icon: "undo", text: panel.t("form.discard") }
@@ -612,16 +613,15 @@ export function useOverviewTable(props, { endpoint, storageKey, applyPending, ai
 
 	let interval = null
 
+	usePanelEvent("view.save", onSave)
+	usePanelEvent("beforeunload", onBeforeUnload)
+
 	onMounted(() => {
-		panel.events.on("view.save", onSave)
-		panel.events.on("beforeunload", onBeforeUnload)
 		window.addEventListener("focus", refreshLocks)
 		interval = window.setInterval(refreshLocks, 30000)
 	})
 
 	onBeforeUnmount(() => {
-		panel.events.off("view.save", onSave)
-		panel.events.off("beforeunload", onBeforeUnload)
 		window.removeEventListener("focus", refreshLocks)
 		window.clearInterval(interval)
 		cancelGeneration()

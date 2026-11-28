@@ -17,9 +17,12 @@
 - 🤖 Automatic Robots rule generation, based on page status
 - 📝 Sitemap generation with multi-lang support
 
+### New in Version 3
+
+- 🚀 Kirby 6 support
+
 ### New in Version 2
 
-- 🚀 Kirby 5 support
 - 💻 Even better and easier Panel UI
 - ✨ AI assist for writing meta tags
 - 🔘 IndexNow support
@@ -29,7 +32,7 @@
 
 [Read the documentation](https://www.andkindness.com/seo/docs) to get started with Kirby SEO.
 
-Kirby SEO 2 requires Kirby 5 or newer. Install it with Composer:
+Kirby SEO 3 requires Kirby 6. Install it with Composer:
 
 `composer require tobimori/kirby-seo`
 
@@ -39,7 +42,7 @@ Kirby SEO is open to contributors: If you open a pull request that gets merged, 
 
 ## License
 
-Kirby SEO 2.0 is not free software. In order to run it on a public server, you'll have to purchase a valid Kirby license & a valid SEO license.
+Kirby SEO 2.0 and later is not free software. In order to run it on a public server, you'll have to purchase a valid Kirby license & a valid SEO license.
 You can [buy a license](https://www.andkindness.com/buy?plugin=seo) on our website. Read the [license agreement](https://www.andkindness.com/legal/license-agreement) for the full terms.
 
 Copyright 2023-2026 © Tobias Möritz - Love & Kindness GmbH

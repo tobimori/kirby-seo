@@ -2,39 +2,37 @@
 
 namespace tobimori\Seo\Dialogs;
 
-use Kirby\Cms\App;
 use Kirby\Cms\Find;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
-use Kirby\Toolkit\Str;
+use Kirby\Exception\InvalidArgumentException;
+use Kirby\Panel\Controller\DialogController;
+use Kirby\Panel\Ui\Dialog;
 
-class UtmShareDialog
+final class UtmShareDialog extends DialogController
 {
-	protected Page|Site $model;
-
-	public function __construct(string $path)
-	{
-		$kirby = App::instance();
-
-		if ($path === 'site') {
-			$this->model = $kirby->site();
-		} else {
-			// @mago-expect analysis:invalid-property-assignment-value
-			$this->model = Find::page(Str::after($path, 'pages/')); // throws if the page doesn't exist
-		}
+	public function __construct(
+		public Page|Site $model
+	) {
+		parent::__construct();
 	}
 
-	public function load(): array
+	public static function factory(string $path): static
 	{
-		$url = $this->model instanceof Site
-			? $this->model->homePage()?->url()
-			: $this->model->url();
+		$model = Find::parent($path);
 
-		return [
-			'component' => 'k-seo-utm-share-dialog',
-			'props' => [
-				'pageUrl' => $url
-			]
-		];
+		if (!$model instanceof Page && !$model instanceof Site) {
+			throw new InvalidArgumentException(message: 'UTM links can only be created for pages and the site');
+		}
+
+		return new static($model);
+	}
+
+	public function load(): Dialog
+	{
+		return new Dialog(
+			component: 'k-seo-utm-share-dialog',
+			pageUrl: $this->model instanceof Site ? $this->model->homePage()?->url() : $this->model->url()
+		);
 	}
 }

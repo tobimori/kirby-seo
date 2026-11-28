@@ -4,6 +4,8 @@ namespace tobimori\Seo;
 
 use Kirby\Content\Field;
 use Kirby\Data\Yaml;
+use Kirby\Data\YamlSpyc;
+use Throwable;
 
 /**
  * Value object for structured alt text data.
@@ -34,23 +36,43 @@ class AltText
 			return new static();
 		}
 
-		// @mago-expect lint:no-empty-catch-clause
-		try {
-			$data = Yaml::decode($value);
+		$data = static::decode($value);
 
-			if (array_key_exists('text', $data) || array_key_exists('decorative', $data)) {
-				return new static(
-					text: (string)($data['text'] ?? ''),
-					decorative: ($data['decorative'] ?? false) === true,
-					source: (string)($data['source'] ?? self::SOURCE_MANUAL)
-				);
-			}
-		} catch (\Throwable) {
-			// not valid YAML
+		if ($data !== null && (array_key_exists('text', $data) || array_key_exists('decorative', $data))) {
+			return new static(
+				text: (string)($data['text'] ?? ''),
+				decorative: ($data['decorative'] ?? false) === true,
+				source: (string)($data['source'] ?? self::SOURCE_MANUAL)
+			);
 		}
 
 		// plain string = migration from old alt field
 		return new static(text: $value, source: self::SOURCE_MANUAL);
+	}
+
+	/**
+	 * Kirby 5 wrote the YAML with Spyc. Symfony YAML can't read some of its values,
+	 * e.g. a text that starts with `@`, and turns unquoted dates into timestamps.
+	 * The Kirby CLI migration doesn't convert values of plugin fields
+	 * https://getkirby.com/docs/guide/updates/update-to-v6/site-developers#yaml-symfony-is-the-new-default-parser__content-written-by-kirby-5
+	 */
+	protected static function decode(string $value): array|null
+	{
+		// @mago-expect lint:no-empty-catch-clause
+		try {
+			$data = Yaml::decode($value);
+
+			if (!isset($data['text']) || is_string($data['text'])) {
+				return $data;
+			}
+		} catch (Throwable) {
+		}
+
+		try {
+			return YamlSpyc::decode($value);
+		} catch (Throwable) {
+			return null;
+		}
 	}
 
 	public static function fromField(Field $field): static

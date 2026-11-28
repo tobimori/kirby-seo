@@ -1,13 +1,14 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted, usePanel, useSection } from "kirbyuse"
-import { section } from "kirbyuse/props"
+import { usePanel, usePanelEvent } from "kirbyuse"
+import { field } from "kirbyuse/props"
+import { ref, computed, watch } from "vue"
 
-const props = defineProps(section)
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps(field)
 
 const panel = usePanel()
-const { load } = useSection()
 
-// State
 const data = ref(null)
 
 const incorrectOrder = computed(() =>
@@ -18,14 +19,10 @@ const multipleH1 = computed(() => data.value?.filter((item) => item.level === 1)
 
 const noH1 = computed(() => data.value?.filter((item) => item.level === 1).length === 0)
 
-// Methods
-const handleLoad = () =>
-	load({
-		parent: props.parent,
-		name: props.name
-	}).then((response) => {
-		data.value = response.data
-	})
+const load = async () => {
+	const response = await panel.api.get(props.endpoints.field)
+	data.value = response.headings
+}
 
 const itemInvalid = (item, index) => {
 	if (item.level > (data.value[index - 1]?.level ?? 0) + 1) return true // wrong order
@@ -35,27 +32,30 @@ const itemInvalid = (item, index) => {
 	return false
 }
 
-// Lifecycle
-onMounted(() => {
-	handleLoad()
-
-	// this will trigger after the server has finished processing the request as changes
-	panel.events.on("content.save", (_event) => {
-		handleLoad()
-	})
-})
-
-onUnmounted(() => panel.events.off("content.save"))
+load()
+// the headings come from the unsaved changes, a new view state may change the model
+usePanelEvent("content.save", load)
+usePanelEvent("content.discard", load)
+// publishing right after typing cancels the pending save, so `content.save` is not emitted
+usePanelEvent("content.publish", load)
+watch(() => panel.view.timestamp, load)
 </script>
 
 <template>
-	<div v-if="data" class="k-section k-heading-structure">
-		<div class="k-field-header k-heading-structure__label k-label k-field-label">
-			<k-icon type="headline" />
-			<span class="k-label-text">{{
-				props.label || $t("seo.sections.headingStructure.title")
-			}}</span>
-		</div>
+	<k-field
+		v-if="data"
+		:help="help"
+		:input="false"
+		:name="name"
+		:type="type"
+		class="k-heading-structure"
+	>
+		<template #header>
+			<div class="k-field-header k-heading-structure__label k-label k-field-label">
+				<k-icon type="headline" />
+				<span class="k-label-text">{{ label }}</span>
+			</div>
+		</template>
 		<k-box theme="white">
 			<ol class="k-heading-structure__list">
 				<li
@@ -83,7 +83,7 @@ onUnmounted(() => panel.events.off("content.save"))
 			<k-icon type="alert" />
 			<k-text>{{ $t("seo.sections.headingStructure.errors.missingH1") }}</k-text>
 		</k-box>
-	</div>
+	</k-field>
 </template>
 
 <style>
@@ -111,7 +111,7 @@ onUnmounted(() => panel.events.off("content.save"))
 	> .k-icon {
 		margin-top: 0.125rem;
 		margin-right: var(--spacing-1);
-		color: var(--color-red);
+		color: var(--color-red-600);
 	}
 }
 
@@ -122,11 +122,11 @@ onUnmounted(() => panel.events.off("content.save"))
 .k-heading-structure__item {
 	position: relative;
 	background: var(--theme-color-back);
-	padding-block: var(--spacing-px);
+	padding-block: 1px;
 	display: flex;
 
 	&.is-invalid {
-		color: var(--color-red);
+		color: var(--color-red-600);
 	}
 }
 

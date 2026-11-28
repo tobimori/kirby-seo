@@ -306,9 +306,7 @@ final class License extends KirbyLicense
 	 */
 	private static function find(string $url): array
 	{
-		/** @var array<array-key, mixed>|null $shared */
 		$shared = A::find(static::read(self::FILE), static fn (array $license) => static::isFor($license, $url));
-		/** @var array<array-key, mixed>|null $manual */
 		$manual = A::find(static::read(self::MANUAL_FILE), static fn (array $license) => static::isFor($license, $url));
 
 		// a revoked license also blocks its copy in the manual file

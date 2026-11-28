@@ -7,7 +7,7 @@ intro: "All you need to get started with Kirby SEO: Installation & initial confi
 
 Kirby SEO requires
 
-- Kirby 5 or later
+- Kirby 6
 - PHP 8.3 or later
 
 Composer is required for full feature support (e.g. schema.org support, background queuing). Schema.org support uses `spatie/schema-org:^5.0`, which requires PHP 8.4 or later. [Composer](https://getcomposer.org/) is a dependency manager for PHP. If you have never used Composer before, follow the instruction on the [Composer website](https://getcomposer.org/doc/00-intro.md).
@@ -17,7 +17,7 @@ Composer is required for full feature support (e.g. schema.org support, backgrou
 In a terminal window, navigate to the folder of your Kirby installation. Then run the following command:
 
 ```bash
-composer require tobimori/kirby-seo:^2.0.0
+composer require tobimori/kirby-seo:^3.0.0
 ```
 
 Some features require additional packages. Install them when you need them:
@@ -142,4 +142,4 @@ It is not required to activate your license locally.
 
 Continue with [Your First Meta Tags](0_getting-started/1_your-first-meta-tags) to set site-wide defaults and override them on single pages.
 
-If you're upgrading a site from Kirby SEO 1.x, read [Upgrading from 1.x](0_getting-started/2_upgrading-from-1x) first.
+If you're upgrading a site from Kirby SEO 2.x, read [Upgrading from 2.x](0_getting-started/3_upgrading-from-2x) first. For Kirby SEO 1.x, read [Upgrading from 1.x](0_getting-started/2_upgrading-from-1x).

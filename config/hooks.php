@@ -5,7 +5,6 @@ use Kirby\Cms\Event;
 use Kirby\Cms\File;
 use Kirby\Cms\Language;
 use Kirby\Cms\Page;
-use Kirby\Content\Field;
 use Kirby\Http\Params;
 use Kirby\Toolkit\Str;
 use tobimori\Seo\Audit\Images;
@@ -79,29 +78,7 @@ return [
 
 		return AltTextField::generateForFile($file);
 	},
-	'page.update:after' => function (Page $newPage, Page $oldPage) use ($indexNow) {
-		// only inject blueprint defaults if the seo tab is present
-		if ($newPage->blueprint()->tab('seo')) {
-			$updates = [];
-			foreach (Seo::option('robots.types') as $robots) {
-				$key = 'robots' . Str::ucfirst($robots);
-
-				/** @var Field $field */
-				$field = $newPage->content()->get($key);
-				if ($field->value() === '') {
-					$updates[$key] = 'default';
-				}
-			}
-
-			if ($updates !== []) {
-				$newPage = $newPage->update($updates, $newPage->kirby()->languageCode());
-			}
-		}
-
-		$indexNow($newPage);
-
-		return $newPage;
-	},
+	'page.update:after' => $indexNow,
 	'page.changeStatus:after' => $indexNow,
 	'page.changeSlug:after' => $indexNow,
 	'page.render:before' => function (string $contentType, array $data, Page $page) {

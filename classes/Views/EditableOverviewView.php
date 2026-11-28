@@ -7,7 +7,6 @@ use Kirby\Api\Controller\Changes as ChangesController;
 use Kirby\Cms\Language;
 use Kirby\Cms\ModelWithContent;
 use Kirby\Content\Changes;
-use Kirby\Content\Field;
 use Kirby\Content\LockedContentException;
 use Kirby\Content\VersionId;
 use Kirby\Exception\Exception;
@@ -107,7 +106,7 @@ abstract class EditableOverviewView extends OverviewView
 		$changes = [];
 
 		foreach ($this->tracked($tracked) as $model) {
-			if ($model->version('changes')->isLocked('*') || !$model->permissions()->can('update')) {
+			if ($model->version('changes')->isLocked('*') || !$model->guards()->isAvailable('update')) {
 				continue;
 			}
 
@@ -221,7 +220,7 @@ abstract class EditableOverviewView extends OverviewView
 	public function discard(array $ids): array
 	{
 		return $this->apply($ids, function (array $entry) {
-			if (!$entry['model']->permissions()->can('update')) {
+			if (!$entry['model']->guards()->isAvailable('update')) {
 				throw new PermissionException(key: 'version.discard.permission');
 			}
 
@@ -275,6 +274,7 @@ abstract class EditableOverviewView extends OverviewView
 	 * Unsaved values of the row's fields that differ from the published ones
 	 *
 	 * @param TEntry $entry
+	 * @return array<string, mixed>
 	 */
 	protected function fieldChanges(array $entry): array
 	{
@@ -321,7 +321,6 @@ abstract class EditableOverviewView extends OverviewView
 
 		// Kirby removes fields with `null` values
 		$changes->update(
-			// @mago-expect analysis:possibly-invalid-argument
 			array_combine($keys, array_map(static fn ($key) => $latest[$key] ?? null, $keys)),
 			$language
 		);
@@ -340,7 +339,6 @@ abstract class EditableOverviewView extends OverviewView
 		$changes = $model->version('changes');
 		$version = $changes->exists('current') ? $changes : $model->version('latest');
 
-		/** @var Field $value */
 		$value = $version->content('current')->get($field);
 
 		return $value->toString();
@@ -364,7 +362,7 @@ abstract class EditableOverviewView extends OverviewView
 
 		return [
 			'lock' => $lock,
-			'editable' => $model->permissions()->can('update') && $lock === null,
+			'editable' => $model->guards()->isAvailable('update') && $lock === null,
 			// Either version can supply the current translation
 			'translated' => $version->exists('current') || $model->version('latest')->exists('current')
 		];

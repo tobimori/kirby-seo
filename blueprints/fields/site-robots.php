@@ -19,17 +19,16 @@ return function (App $kirby) {
 		]
 	];
 
-	$index = Seo::option('robots.index');
 	foreach (Seo::option('robots.types') as $robots) {
 		$fields["robots{$robots}"] = [
 			'label' => "seo.fields.robots.{$robots}.label",
-			'type' => 'toggles',
+			'type' => 'seo-robots',
 			'help' => "seo.fields.robots.{$robots}.help",
-			'width' => '1/2',
+			'width' => '1/1',
 			'default' => 'default',
 			'reset' => false,
 			'options' => [
-				'default' => I18n::template('seo.common.default') . ' ' . I18n::template($index ? 'seo.common.yes' : 'seo.common.no'),
+				'default' => I18n::translate('seo.fields.robots.default'),
 				'true' => I18n::translate('seo.common.yes'),
 				'false' => I18n::translate('seo.common.no')
 			]
