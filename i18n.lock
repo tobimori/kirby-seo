@@ -1,7 +1,6 @@
 version: 1
 checksums:
   de800d16f427a2681a5bcf46beb42a3d:
-    sections.headingStructure.title: d6aa7afb1671347e88f7887808989fbe
     sections.headingStructure.errors.incorrectOrder: 3b247797725b248ffaeed99f20c6c0d1
     sections.headingStructure.errors.missingH1: 2f674f75bc1784c09e829fb7af318e33
     sections.headingStructure.errors.multipleH1: 01dabd0dd03bf94ac1be1645bf1ba9d5
@@ -46,7 +45,6 @@ checksums:
     fields.ogDescription.label: 806bde45416c9342e503572649dacd00
     fields.ogSiteName.label: e92d53af716b4acab8b4da3def160d63
     fields.ogImage.label: 89ce0e1849c4488d7e735032f5a56a1c
-    fields.ogImage.help: 60cf1d0a2ec0a92742dba668e31cb652
     fields.ogImage.empty: 77f08af2c150242fa416ec634b924b51
     fields.cropOgImage.label: b771decdeacdb10777d331469ae54c6c
     fields.cropOgImage.help: 9a808c642aeb6ea6f6b52e01ba6f8b6e
@@ -223,7 +221,6 @@ checksums:
     overview.images.status.decorative: 5e2805994307fe88954c7b97eb4ece1b
     overview.images.status.ok: 3eb2236078c59f2dff598160d5e08c2f
     overview.images.tag.ai: b764382ca31f0c1570802ead170ad235
-    overview.images.tag.decorative: 9f88b9d30a9ee695f5f4875e855d009b
     overview.images.filter.all: 0894b7574b713d89bd13034a85f9956c
     overview.images.filter.clear: 4b0e315911aed07c18da9da777831a91
     overview.images.filter.issues: f62a2cb9a98934924c4cac9ffcd7736c
@@ -255,10 +252,6 @@ checksums:
     overview.links.columns.pages: 37efef6ca3aaf8095eab9559ea18d449
     overview.links.pages.show: 49edb8248708f3281b6addadac9b0398
     overview.links.pages.more: ef1346ca81ec06b99951964be5accc97
-    overview.links.columns.location: 036cbdfe32bbe9ad67b5d06ef6a02a16
-    overview.links.location.content: 669b337031ef165af577f04f2b7fd54f
-    overview.links.location.layout: 8ab849bdcd801c13e7e85474299e4ee8
-    overview.links.location.both: f4e0138070212589614e1f744985f0ab
     overview.links.status.broken: 99c3e8fa4aa56b0aad4e3ec7d0fad4fb
     overview.links.status.anchor: 5b25f4f013aae5fcca0ec32d882c45bb
     overview.links.status.redirect: 8b85e3afc0f3370fad1ee724ad46c72b
