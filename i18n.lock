@@ -17,6 +17,8 @@ checksums:
     fields.robots.indicator.any: c9782869d7f345dfb9388001e2f442e8
     fields.robots.indicator.noindex: e36c1ee9dcc0dc9e7de8e9385aaf696b
     fields.robots.label: 4f03017f694b28acb13b58b25b4a571b
+    fields.robots.default: d9c6dc5c412fe94143dfd1d332ec81d4
+    fields.robots.reset: 68ee98b46677392f44b505b268053b26
     fields.robots.index.label: 7a5d337c5763e0328ae3b26eab1c9989
     fields.robots.index.help: 359814e19a577d6b465f70fd2a31be72
     fields.robots.follow.label: 8f30909b132a204c9b5494f79f33228b
