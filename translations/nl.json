@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexeren gedeeltelijk niet toegestaan",
   "fields.robots.indicator.noindex": "Indexeren niet toegestaan",
   "fields.robots.label": "Robots Directives",
+  "fields.robots.default": "Standaard",
+  "fields.robots.reset": "Standaard herstellen",
   "fields.robots.index.label": "Indexeren",
   "fields.robots.index.help": "Of zoekmachines deze pagina mogen indexeren.",
   "fields.robots.follow.label": "Volg Links",

@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref, usePanel } from "kirbyuse"
+import { usePanel } from "kirbyuse"
+import { computed, ref } from "vue"
 
 const props = defineProps({
 	/** Models with unsaved changes: `{ id, link, text }` */
@@ -63,13 +64,13 @@ const buttons = computed(() => {
 				size="sm"
 			/>
 		</k-button-group>
-		<k-dropdown-content ref="dropdown" align-x="end" class="k-form-controls-dropdown">
+		<k-dropdown ref="dropdown" align-x="end" class="k-form-controls-dropdown">
 			<p>{{ $t("form.unsaved") }}</p>
 			<hr />
 			<k-dropdown-item v-for="item in changes" :key="item.id" :link="item.link" :icon="icon">
 				{{ item.text }}
 			</k-dropdown-item>
-		</k-dropdown-content>
+		</k-dropdown>
 	</div>
 </template>
 

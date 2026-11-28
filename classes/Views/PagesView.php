@@ -287,7 +287,6 @@ class PagesView extends EditableOverviewView
 	{
 		$page = $entry['model'];
 		$editable = $editable && in_array($key, $entry['fields'], true);
-		/** @var Field $own */
 		$own = $page->content()->get($key);
 		$own = $own->toString();
 		// what the page would show without its own value, same as the placeholder in the page form

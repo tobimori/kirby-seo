@@ -106,7 +106,7 @@ class ImagesView extends EditableOverviewView
 
 		return (
 			$this->canUseAi() &&
-				$entry['model']->permissions()->can('update') &&
+				$entry['model']->guards()->isAvailable('update') &&
 				($blueprint['ai'] ?? true) !== false &&
 				Content::supportsImage($entry['model'])
 		);

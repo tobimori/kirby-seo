@@ -9,7 +9,7 @@ const emit = defineEmits(["input", "toggle"])
 </script>
 
 <template>
-	<div class="k-seo-search">
+	<div class="k-seo-search" @keydown.esc="searching && emit('toggle')">
 		<k-search-input
 			v-if="searching"
 			:autofocus="true"
@@ -17,7 +17,6 @@ const emit = defineEmits(["input", "toggle"])
 			:value="value"
 			class="k-input"
 			@input="emit('input', $event)"
-			@keydown.native.esc="emit('toggle')"
 		/>
 		<k-button
 			:title="$t('filter')"

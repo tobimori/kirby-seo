@@ -1,42 +1,11 @@
-<template>
-	<div
-		ref="editor"
-		v-direction
-		:class="['k-writer', 'k-writer-input', $attrs.class]"
-		:data-disabled="disabled"
-		:data-empty="isEmpty"
-		:data-placeholder="placeholder"
-		:spellcheck="spellcheck"
-		:style="$attrs.style"
-	>
-		<k-writer-toolbar
-			v-if="editor && !disabled"
-			ref="toolbar"
-			v-bind="toolbarOptions"
-			@command="onCommand"
-		/>
-
-		<textarea
-			:id="$props.id"
-			ref="output"
-			:name="name"
-			:required="required"
-			:value="value"
-			class="input-hidden"
-			tabindex="-1"
-		/>
-	</div>
-</template>
-
 <script>
 export default {
 	extends: "k-writer-input",
 	methods: {
 		createNodes() {
-			const data =
-				// eslint-disable-next-line no-undef
-				Vue.component("k-writer-input").options.methods.createNodes.call(this)
-			return data.filter((ext) => ext.name !== "hardBreak")
+			return this.$options.extends.methods.createNodes
+				.call(this)
+				.filter((ext) => ext.name !== "hardBreak")
 		}
 	}
 }
@@ -64,7 +33,7 @@ export default {
 	}
 
 	.k-writer-input .k-toolbar-button {
-		padding-inline: var(--spacing-5);
+		padding-inline: 1.25rem;
 		--button-width: auto;
 		flex-basis: max-content;
 

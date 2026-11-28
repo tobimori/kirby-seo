@@ -1,6 +1,7 @@
 <script setup>
-import { ref, watch, onMounted, usePanel, useApi } from "kirbyuse"
-import { section } from "kirbyuse/props"
+import { toIntlLocale, usePanel, usePanelEvent } from "kirbyuse"
+import { field } from "kirbyuse/props"
+import { computed, ref, watch } from "vue"
 
 const MESSAGES = {
 	NO_CREDENTIALS: "seo.sections.searchConsole.noCredentials",
@@ -8,9 +9,12 @@ const MESSAGES = {
 	SELECT_PROPERTY: "seo.sections.searchConsole.selectProperty"
 }
 
-const props = defineProps(section)
+// the fieldset's `input` listener would otherwise receive the bubbling native input events of the select
+defineOptions({ inheritAttrs: false })
+
+const props = defineProps(field)
 const panel = usePanel()
-const api = useApi()
+const modelPath = computed(() => props.endpoints.model.replace(/^\//, ""))
 
 const status = ref(null)
 const data = ref([])
@@ -25,8 +29,8 @@ const metricOptions = [
 	{ value: "position", text: panel.t("seo.sections.searchConsole.position") }
 ]
 
-const handleLoad = async () => {
-	const response = await api.get(`${props.parent}/sections/${props.name}`, {
+const load = async () => {
+	const response = await panel.api.get(props.endpoints.field, {
 		metric: metric.value,
 		limit: 10
 	})
@@ -36,15 +40,11 @@ const handleLoad = async () => {
 	displayMetric.value = metric.value
 }
 
-watch(metric, () => handleLoad())
-
-onMounted(() => {
-	handleLoad()
-
-	panel.events.on("gsc.propertySelected", () => {
-		handleLoad()
-	})
-})
+load()
+watch(metric, load)
+// the queries depend on the URL of the page in the current content language
+watch(() => panel.view.timestamp, load)
+usePanelEvent("gsc.propertySelected", load)
 
 const getBarWidth = (row) => {
 	if (!data.value.length) return 0
@@ -70,7 +70,7 @@ const getBarWidth = (row) => {
 const formatValue = (row) => {
 	const m = displayMetric.value
 	const value = row[m]
-	const locale = panel.translation.code
+	const locale = toIntlLocale(panel.translation.code)
 
 	if (m === "ctr") {
 		return new Intl.NumberFormat(locale, {
@@ -95,36 +95,45 @@ const handleConnect = () => {
 </script>
 
 <template>
-	<k-section v-if="status" class="k-search-console-section">
-		<div class="k-field-header k-seo-preview__label k-label k-field-label">
-			<k-icon type="google" />
-			<span class="k-label-text">
-				{{ label || "Google Search Console" }}
-			</span>
-			<k-button-group
-				v-if="status === 'CONNECTED'"
-				class="k-search-console__options"
-				layout="collapsed"
-			>
-				<k-button
-					size="xs"
-					variant="filled"
-					icon="table"
-					@click="panel.drawer.open(`seo/gsc/data/${props.parent}`, { query: { metric } })"
+	<k-field
+		v-if="status"
+		:help="help"
+		:input="false"
+		:name="name"
+		:type="type"
+		class="k-search-console-field"
+	>
+		<template #header>
+			<div class="k-field-header k-seo-preview__label k-label k-field-label">
+				<k-icon type="google" />
+				<span class="k-label-text">
+					{{ label }}
+				</span>
+				<k-button-group
+					v-if="status === 'CONNECTED'"
+					class="k-search-console__options"
+					layout="collapsed"
 				>
-					{{ $t("seo.sections.searchConsole.showMore") }}
-				</k-button>
-				<k-button icon="dots" size="xs" variant="filled" @click="dropdown.toggle()" />
-				<k-dropdown-content ref="dropdown" align-x="end">
-					<k-dropdown-item icon="list-bullet" dialog="seo/gsc/select-property">
-						{{ $t("seo.sections.searchConsole.selectPropertyButton") }}
-					</k-dropdown-item>
-					<k-dropdown-item icon="refresh" @click="handleConnect">
-						{{ $t("seo.sections.searchConsole.reconnect") }}
-					</k-dropdown-item>
-				</k-dropdown-content>
-			</k-button-group>
-		</div>
+					<k-button
+						size="xs"
+						variant="filled"
+						icon="table"
+						@click="panel.drawer.open(`seo/gsc/data/${modelPath}`, { query: { metric } })"
+					>
+						{{ $t("seo.sections.searchConsole.showMore") }}
+					</k-button>
+					<k-button icon="dots" size="xs" variant="filled" @click="dropdown.toggle()" />
+					<k-dropdown ref="dropdown" align-x="end">
+						<k-dropdown-item icon="list-bullet" dialog="seo/gsc/select-property">
+							{{ $t("seo.sections.searchConsole.selectPropertyButton") }}
+						</k-dropdown-item>
+						<k-dropdown-item icon="refresh" @click="handleConnect">
+							{{ $t("seo.sections.searchConsole.reconnect") }}
+						</k-dropdown-item>
+					</k-dropdown>
+				</k-button-group>
+			</div>
+		</template>
 
 		<k-box
 			v-if="status !== 'CONNECTED'"
@@ -177,13 +186,14 @@ const handleConnect = () => {
 
 		<template v-else>
 			<k-select-field
-				v-model="metric"
+				:value="metric"
 				type="select"
 				name="gsc-metric"
 				:before="$t('seo.sections.searchConsole.sortBy')"
 				:options="metricOptions"
 				:required="true"
 				:empty="false"
+				@input="metric = $event"
 			/>
 
 			<div class="k-search-console__inner">
@@ -210,7 +220,7 @@ const handleConnect = () => {
 				<k-icon type="open" />
 			</a>
 		</template>
-	</k-section>
+	</k-field>
 </template>
 
 <style>
@@ -287,7 +297,7 @@ const handleConnect = () => {
 	width: max-content;
 	font-size: var(--text-sm);
 	color: var(--color-text-dimmed);
-	line-height: var(--spacing-5);
+	line-height: 1.25rem;
 
 	&:hover {
 		text-decoration: underline;

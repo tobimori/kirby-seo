@@ -4,13 +4,13 @@ namespace tobimori\Seo\Views;
 
 use Closure;
 use Collator;
+use Kirby\Blueprint\Blueprint;
 use Kirby\Cms\App;
-use Kirby\Cms\Blueprint;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
 use Kirby\Cms\Pages;
 use Kirby\Exception\PermissionException;
-use Kirby\Panel\Ui\Buttons\ViewButtons;
+use Kirby\Panel\Ui\Button\ViewButtons;
 use Kirby\Toolkit\I18n;
 use Kirby\Toolkit\Str;
 use tobimori\Seo\Audit;
@@ -155,7 +155,7 @@ abstract class OverviewView
 
 		$locale = $this->kirby->language()?->locale(LC_COLLATE) ?? $this->kirby->panelLanguage();
 		// e.g. `de_DE.UTF-8` > `de_DE`
-		$collator = new Collator(is_string($locale) ? Meta::normalizeLocale($locale, '_') : 'en');
+		$collator = new Collator(Meta::normalizeLocale($locale, '_'));
 		$collator->setAttribute(Collator::NUMERIC_COLLATION, Collator::ON);
 		// ignore punctuation, e.g. titles starting with quotes
 		$collator->setAttribute(Collator::ALTERNATE_HANDLING, Collator::SHIFTED);

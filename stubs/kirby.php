@@ -26,7 +26,6 @@ namespace Kirby\Cms {
 		use HasSiblings;
 		use PageActions;
 		use PageSiblings;
-		public static array $methods = [];
 	}
 
 	/**
@@ -58,7 +57,6 @@ namespace Kirby\Cms {
 		use HasModels;
 		use HasSiblings;
 		use UserActions;
-		public static array $methods = [];
 	}
 
 	/**
@@ -77,7 +75,6 @@ namespace Kirby\Cms {
 		use HasMethods;
 		use HasSiblings;
 		use \Kirby\Filesystem\IsFile;
-		public static array $methods = [];
 	}
 
 	/**
@@ -89,11 +86,6 @@ namespace Kirby\Cms {
 	{
 		use \Kirby\Filesystem\IsFile;
 	}
-
-	/**
-	 * @method \Kirby\Form\Field|\Kirby\Form\FieldClass field()
-	 */
-	class Api extends \Kirby\Api\Api {}
 }
 
 namespace Kirby\Filesystem {
@@ -112,24 +104,6 @@ namespace Kirby\Filesystem {
 }
 
 namespace Kirby\Content {
-	use Kirby\Cms\File;
-
-	/**
-	 * @method bool toBool(bool $default = false)
-	 * @method File|null toFile()
-	 * @method Content toObject()
-	 * @method array split(string $separator = ',')
-	 * @method Field escape(string $context = 'html')
-	 */
-	class Field implements \Stringable
-	{
-		public static array $methods = [];
-		public static array $aliases = [];
-		protected \Kirby\Cms\ModelWithContent|null $parent;
-		protected string $key;
-		public mixed $value;
-	}
-
 	/**
 	 * @method Field mastodon()
 	 */

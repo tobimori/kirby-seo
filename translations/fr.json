@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexation partiellement interdite",
   "fields.robots.indicator.noindex": "Indexation interdite",
   "fields.robots.label": "Directives des robots",
+  "fields.robots.default": "Par défaut",
+  "fields.robots.reset": "Rétablir la valeur par défaut",
   "fields.robots.index.label": "Indexation",
   "fields.robots.index.help": "Indique si les moteurs de recherche peuvent indexer cette page.",
   "fields.robots.follow.label": "Suivre les liens",

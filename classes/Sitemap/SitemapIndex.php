@@ -4,7 +4,6 @@ namespace tobimori\Seo\Sitemap;
 
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
-use Kirby\Content\Field;
 use Kirby\Exception\NotFoundException;
 use Kirby\Toolkit\Collection;
 
@@ -84,7 +83,6 @@ class SitemapIndex extends Collection
 			$this->create();
 		}
 
-		/** @var Field $index */
 		$index = $page->content()->get('index');
 
 		if ($index->isEmpty()) {

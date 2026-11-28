@@ -3,7 +3,7 @@
 namespace tobimori\Seo\Buttons;
 
 use Kirby\Cms\Page;
-use Kirby\Panel\Ui\Buttons\ViewButton;
+use Kirby\Panel\Ui\Button\ViewButton;
 use Kirby\Toolkit\Str;
 use tobimori\Seo\Seo;
 
@@ -24,7 +24,7 @@ class RobotsViewButton extends ViewButton
 			icon: $icon,
 			text: $text,
 			theme: $theme,
-			link: $model->panel()->url() . '?tab=seo',
+			link: $model->panel()->url(true) . '?tab=seo',
 			responsive: true
 		);
 	}

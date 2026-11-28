@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexarea parțial interzisă",
   "fields.robots.indicator.noindex": "Indexarea interzisă",
   "fields.robots.label": "Directive Robots",
+  "fields.robots.default": "Implicit",
+  "fields.robots.reset": "Resetează la implicit",
   "fields.robots.index.label": "Indexare",
   "fields.robots.index.help": "Dacă se permite motoarelor de căutare să indexeze această pagină.",
   "fields.robots.follow.label": "Urmare legături",

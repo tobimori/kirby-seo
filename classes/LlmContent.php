@@ -98,9 +98,7 @@ class LlmContent
 			// the pages cache stores the headers that are on the Kirby response during the render
 			$kirby = $this->page->kirby();
 			$response = $kirby->response();
-			/** @var array<string, string> $headers */
 			$headers = $response->headers();
-			/** @var string|null $type */
 			$type = $response->type();
 			$response->type(self::MARKDOWN_TYPE);
 			foreach ($this->markdownHeaders($kirby->language()) as $key => $value) {
@@ -225,6 +223,7 @@ class LlmContent
 	public function llmsTxtPage(): Page
 	{
 		$kirby = $this->page->kirby();
+		// @mago-expect analysis:possibly-invalid-argument
 		$prefix = Str::after($this->page->site()->url($kirby->languageCode()), (string)$kirby->url('index'));
 
 		$parent = null;
@@ -271,7 +270,6 @@ class LlmContent
 	public function addDiscoveryHeaders(): void
 	{
 		$response = $this->page->kirby()->response();
-		/** @var string|null $vary */
 		$vary = $response->header('Vary');
 		$values = Str::split($vary);
 		$normalized = array_map(Str::lower(...), $values);
@@ -285,7 +283,6 @@ class LlmContent
 			$links[] = '<' . $this->llmsTxtUrl() . '>; rel="describedby"';
 		}
 
-		/** @var string|null $current */
 		$current = $response->header('Link');
 		foreach ($links as $link) {
 			if ($current === null) {
@@ -544,7 +541,7 @@ class LlmContent
 	{
 		$segments = [];
 		foreach (Str::split($path, '/') as $segment) {
-			if ($segment === '' || $segment === '.') {
+			if ($segment === '.') {
 				continue;
 			}
 

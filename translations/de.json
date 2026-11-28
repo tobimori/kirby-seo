@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexierung teilw. verboten",
   "fields.robots.indicator.noindex": "Indexierung verboten",
   "fields.robots.label": "Richtlinien für Suchmaschinen & Crawler",
+  "fields.robots.default": "Standard",
+  "fields.robots.reset": "Auf Standard zurücksetzen",
   "fields.robots.index.label": "Indexierung",
   "fields.robots.index.help": "Ob Suchmaschinen die Seite indexieren dürfen.",
   "fields.robots.follow.label": "Links folgen",

@@ -6,6 +6,7 @@
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
 use Kirby\Cms\Site;
+use Kirby\Content\Field;
 use Kirby\Data\Json;
 use Kirby\Filesystem\Dir;
 use Kirby\Filesystem\F;
@@ -16,10 +17,10 @@ use tobimori\Seo\AltText;
 use tobimori\Seo\Seo;
 
 if (
-	version_compare(App::version() ?? '0.0.0', '5.0.0', '<') === true ||
-	version_compare(App::version() ?? '0.0.0', '6.0.0', '>=') === true
+	version_compare(App::version() ?? '0.0.0', '6.0.0', '<') === true ||
+	version_compare(App::version() ?? '0.0.0', '7.0.0', '>=') === true
 ) {
-	throw new Exception('Kirby SEO requires Kirby 5');
+	throw new Exception('Kirby SEO requires Kirby 6');
 }
 
 App::plugin(
@@ -27,7 +28,6 @@ App::plugin(
 	license: fn (\Kirby\Plugin\Plugin $plugin) => new \tobimori\Seo\License($plugin),
 	extends: [
 		'options' => require __DIR__ . '/config/options.php',
-		'sections' => require __DIR__ . '/config/sections.php',
 		'areas' => require __DIR__ . '/config/areas.php',
 		'api' => require __DIR__ . '/config/api.php',
 		'siteMethods' => require __DIR__ . '/config/site-methods.php',
@@ -36,7 +36,10 @@ App::plugin(
 		'routes' => require __DIR__ . '/config/routes.php',
 		'fields' => require __DIR__ . '/config/fields.php',
 		'fieldMethods' => [
-			'toAltText' => AltText::fromField(...)
+			// Kirby binds field methods to the field, which fails for first-class callables
+			// https://getkirby.com/docs/guide/updates/update-to-v6/plugin-developers#field-methods
+			// @mago-expect lint:prefer-first-class-callable
+			'toAltText' => fn (Field $field) => AltText::fromField($field)
 		],
 		'permissions' => [
 			'ai' => true,

@@ -148,7 +148,6 @@ class Meta
 			'og:image:width' => fn () => $this->ogImageThumb()?->width() ?? null,
 			'og:image:height' => fn () => $this->ogImageThumb()?->height() ?? null,
 			'og:image:alt' => function () {
-				/** @var Field|null $alt */
 				$alt = $this->get('ogImage')->toFile()?->content($this->lang?->code())->get('alt');
 				return (string)AltText::parse($alt?->toString());
 			},
@@ -547,7 +546,6 @@ class Meta
 			return null;
 		}
 
-		/** @var Field $field */
 		$field = $this->page->content($this->lang?->code())->get($key);
 		if ($field->isNotEmpty() && !A::has(self::DEFAULT_VALUES, $field->value())) {
 			return self::toText($field);
@@ -671,7 +669,6 @@ class Meta
 	 */
 	protected function site(string $key): Field|null
 	{
-		/** @var Field $field */
 		$field = $this->page->site()->content($this->lang?->code())->get($key);
 		if ($field->isNotEmpty() && !A::has(self::DEFAULT_VALUES, $field->value())) {
 			return self::toText($field);

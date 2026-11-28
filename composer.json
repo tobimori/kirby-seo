@@ -32,11 +32,11 @@
 	},
 	"require-dev": {
 		"carthage-software/mago": "^1.58.2",
-		"getkirby/cli": "^1.8.0",
+		"getkirby/cli": "^2.1.0",
 		"tobimori/kirby-queues": "^1.1.0",
 		"spatie/schema-org": "^5.0",
-		"getkirby/cms": "^5.0.0",
-		"tobimori/kirby-agents": "^0.1.1",
+		"getkirby/cms": "^6.0.0",
+		"tobimori/kirby-agents": "^1.0.0-rc.2",
 		"league/html-to-markdown": "^5.1"
 	},
 	"scripts": {
@@ -58,6 +58,9 @@
 		}
 	},
 	"extra": {
+		"kirby": {
+			"compatible": "^6.0"
+		},
 		"kirby-cms-path": false
 	}
 }

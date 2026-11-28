@@ -1,29 +1,16 @@
 <script setup>
+import { usePanel, useLibrary } from "kirbyuse"
+import { field } from "kirbyuse/props"
 /* global AbortController, Event */
-import {
-	ref,
-	computed,
-	watch,
-	nextTick,
-	onMounted,
-	onBeforeUnmount,
-	usePanel,
-	useLibrary
-} from "kirbyuse"
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue"
 
 import { fetchSseStream, openAiCustomizeDialog, getAiEndpointUrl } from "../helpers/ai-stream.js"
 
 const props = defineProps({
+	...field,
 	ai: Boolean,
 	autogenerate: Boolean,
-	disabled: Boolean,
-	endpoints: Object,
-	id: String,
-	label: String,
-	help: String,
-	name: String,
 	placeholder: String,
-	required: Boolean,
 	value: {
 		type: Object,
 		default: () => ({ text: "", decorative: false, source: "manual" })

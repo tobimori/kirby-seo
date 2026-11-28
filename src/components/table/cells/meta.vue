@@ -1,5 +1,6 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch, useLibrary, usePanel } from "kirbyuse"
+import { useLibrary, usePanel } from "kirbyuse"
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 
 const props = defineProps({
 	column: Object,
@@ -160,6 +161,13 @@ const onInput = (value) => {
 	props.column.setDraft?.(props.row, value)
 }
 
+// `<k-button>` doesn't pass on native listeners, the editor keeps the focus while the AI button is clicked
+const onEditingMousedown = (event) => {
+	if (aiButton.value?.$el?.contains(event.target)) {
+		event.preventDefault()
+	}
+}
+
 // shift-click selects a range; on mousedown, so the editor keeps the focus
 const onMousedown = (event) => {
 	if (event.shiftKey && editable.value) {
@@ -189,6 +197,7 @@ const onFocusout = (event) => {
 		:data-range-end="rangeEdge?.end"
 		class="k-seo-meta-cell"
 		data-editing="true"
+		@mousedown="onEditingMousedown"
 		@keydown.capture="onKeydown"
 		@focusout="onFocusout"
 	>
@@ -220,7 +229,6 @@ const onFocusout = (event) => {
 			size="xs"
 			variant="filled"
 			class="k-seo-meta-cell-ai"
-			@mousedown.native.prevent
 			@click="generate"
 		/>
 	</div>

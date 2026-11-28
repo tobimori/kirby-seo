@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexação parcialmente proibida",
   "fields.robots.indicator.noindex": "Indexação proibida",
   "fields.robots.label": "Diretivas Robots",
+  "fields.robots.default": "Por defeito",
+  "fields.robots.reset": "Repor o valor por defeito",
   "fields.robots.index.label": "Indexação",
   "fields.robots.index.help": "Se os motores de pesquisa podem indexar esta página.",
   "fields.robots.follow.label": "Seguir Links",

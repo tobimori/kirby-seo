@@ -104,9 +104,7 @@ class Crawler
 				return $page->render(versionId: 'latest');
 			});
 
-			/** @var int|null $code */
 			$code = $kirby->response()->code();
-			/** @var string|null $location */
 			$location = $kirby->response()->header('Location');
 
 			// the router answers with 404 for the error page

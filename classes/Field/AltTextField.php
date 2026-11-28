@@ -6,105 +6,82 @@ use Closure;
 use Kirby\Cms\App;
 use Kirby\Cms\File;
 use Kirby\Form\Field;
-use Kirby\Form\FieldClass;
+use Kirby\Form\Field\InputField;
+use Kirby\Form\Mixin\Placeholder;
 use Kirby\Http\Response;
+use Kirby\Reflection\Attributes\Prop;
+use Kirby\Toolkit\I18n;
 use Stringable;
 use tobimori\Seo\Ai;
 use tobimori\Seo\Ai\Content;
 use tobimori\Seo\AltText;
 use tobimori\Seo\Seo;
 
-class AltTextField extends FieldClass
+class AltTextField extends InputField
 {
-	protected bool $ai;
-	protected bool $autogenerate;
-	protected mixed $value = [];
+	use Placeholder;
 
 	/**
-	 * @param array{autogenerate?: bool, ai?: bool, ...} $params
+	 * Shows the button to generate the alt text with AI
 	 */
-	public function __construct(array $params = [])
-	{
-		$this->autogenerate = $params['autogenerate'] ?? false;
-		parent::__construct($params);
-		$this->setAi($params['ai'] ?? true);
-	}
+	#[Prop]
+	protected bool $ai = true;
 
-	public function type(): string
-	{
-		return 'alt-text';
-	}
+	/**
+	 * Generates the alt text with AI when an image is uploaded
+	 */
+	#[Prop]
+	protected bool $autogenerate = false;
 
-	protected function setAi(bool $ai = true): void
-	{
-		$component = Seo::option('components.ai');
-
-		$model = $this->model();
-		$this->ai =
-			$ai &&
-			$component::enabled() &&
-			$component::permitted() &&
-			!($model instanceof File && !Content::supportsImage($model));
-	}
+	/** @var array{text?: string, decorative?: bool, source?: string} */
+	protected array $value = [];
 
 	public function ai(): bool
 	{
-		return $this->ai;
-	}
+		$component = Seo::option('components.ai');
+		$model = $this->model();
 
-	public function autogenerate(): bool
-	{
-		return $this->autogenerate;
+		return (
+			$this->ai &&
+				$component::enabled() &&
+				$component::permitted() &&
+				!($model instanceof File && !Content::supportsImage($model))
+		);
 	}
 
 	public function fill(mixed $value): static
 	{
-		if (is_array($value)) {
-			$this->value = $value;
-		} else {
+		if (!is_array($value)) {
 			// scalars and fields are converted to strings, like before the type check
-			$this->value = AltText::parse(is_scalar($value) || $value instanceof Stringable ? (string)$value : null)->toArray();
+			$value = AltText::parse(is_scalar($value) || $value instanceof Stringable ? (string)$value : null)->toArray();
 		}
 
-		return $this;
+		return parent::fill($value);
 	}
 
-	public function toFormValue(): mixed
+	public function isEmptyValue(mixed $value = null): bool
 	{
-		return $this->value;
+		return (
+			!is_array($value) ||
+				(new AltText(
+					text: (string)($value['text'] ?? ''),
+					decorative: ($value['decorative'] ?? false) === true
+				))->isMissing()
+		);
 	}
 
-	public function toStoredValue(): mixed
+	public function toStoredValue(): string
 	{
-		if (is_array($this->value)) {
-			/** @var array{text?: string, decorative?: bool, source?: string} $value */
-			$value = $this->value;
-			$altText = new AltText(
-				text: $value['text'] ?? '',
-				decorative: $value['decorative'] ?? false,
-				source: $value['source'] ?? AltText::SOURCE_MANUAL
-			);
+		$altText = new AltText(
+			text: $this->value['text'] ?? '',
+			decorative: $this->value['decorative'] ?? false,
+			source: $this->value['source'] ?? AltText::SOURCE_MANUAL
+		);
 
-			if ($altText->isMissing()) {
-				return '';
-			}
-
-			return $altText->toYaml();
-		}
-
-		return $this->value;
+		return $altText->isMissing() ? '' : $altText->toYaml();
 	}
 
-	public function props(): array
-	{
-		return [
-			...parent::props(),
-			'ai' => $this->ai(),
-			'autogenerate' => $this->autogenerate()
-		];
-	}
-
-	public function routes(): array
+	public function api(): array
 	{
 		$field = $this;
 
@@ -135,6 +112,10 @@ class AltTextField extends FieldClass
 							'status' => 'error',
 							'message' => 'This image format requires ext-imagick.'
 						], 400);
+					}
+
+					if ($field->ai() === false) {
+						return Response::json(['status' => 'error', 'message' => I18n::translate('seo.ai.error.disabled')], 404);
 					}
 
 					$lang = $kirby->api()->language();

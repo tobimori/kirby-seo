@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "kirbyuse"
+import { ref } from "vue"
 
 defineProps({
 	label: String,
@@ -46,7 +46,7 @@ const dropdown = ref(null)
 			/>
 		</k-button-group>
 
-		<k-dropdown-content ref="dropdown" align-x="end">
+		<k-dropdown ref="dropdown" align-x="end">
 			<k-dropdown-item
 				:current="all.current ?? !current"
 				:icon="all.icon"
@@ -69,7 +69,7 @@ const dropdown = ref(null)
 				{{ filter.text }}
 				<span class="k-seo-filter-count">{{ filter.count }}</span>
 			</k-dropdown-item>
-		</k-dropdown-content>
+		</k-dropdown>
 	</div>
 </template>
 

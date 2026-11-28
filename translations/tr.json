@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "İndeksleme kısmen yasaklandı",
   "fields.robots.indicator.noindex": "İndeksleme yasaklandı",
   "fields.robots.label": "Robot Talimatları",
+  "fields.robots.default": "Varsayılan",
+  "fields.robots.reset": "Varsayılana sıfırla",
   "fields.robots.index.label": "İndeksleme",
   "fields.robots.index.help": "Arama motorlarının bu sayfayı indeksleyip indekslemeyeceğini belirtir.",
   "fields.robots.follow.label": "Bağlantıları Takip Et",

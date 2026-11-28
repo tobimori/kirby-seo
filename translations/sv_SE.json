@@ -15,6 +15,8 @@
   "fields.robots.indicator.any": "Indexering delvis förbjuden",
   "fields.robots.indicator.noindex": "Indexering förbjuden",
   "fields.robots.label": "Robotdirektiv",
+  "fields.robots.default": "Standard",
+  "fields.robots.reset": "Återställ till standard",
   "fields.robots.index.label": "Indexering",
   "fields.robots.index.help": "Om sökmotorer får indexera den här sidan.",
   "fields.robots.follow.label": "Följ länkar",

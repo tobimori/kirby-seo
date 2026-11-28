@@ -40,6 +40,6 @@ return [
 
 ## Connect in the Panel
 
-Open the Panel and navigate to any page with the SEO tab. The Google Search Console section now shows a **Connect** button. Click it and authorize with your Google account. Make sure the Google account you use has access to the Search Console property for your site.
+Open the Panel and navigate to any page with the SEO tab. The Google Search Console field now shows a **Connect** button. Click it and authorize with your Google account. Make sure the Google account you use has access to the Search Console property for your site.
 
-After authorizing, select which Search Console property to use. The section starts showing data once the property is selected.
+After authorizing, select which Search Console property to use. The field starts showing data once the property is selected.

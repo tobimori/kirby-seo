@@ -9,7 +9,7 @@ $license = [];
 if (App::plugin('tobimori/seo')?->license()->status()->value() !== 'active') {
 	$license['license'] = [
 		'width' => '1/1',
-		'sections' => [
+		'fields' => [
 			'seoLicense' => [
 				'type' => 'seo-license'
 			]
@@ -21,6 +21,7 @@ $searchConsole = [];
 
 if (Seo::option('searchConsole.enabled')) {
 	$searchConsole['seoSearchConsole'] = [
+		'label' => 'Google Search Console',
 		'type' => 'seo-search-console'
 	];
 }
@@ -108,8 +109,9 @@ return [
 		'sidebar' => [
 			'width' => '5/12',
 			'sticky' => true,
-			'sections' => [
+			'fields' => [
 				'seoPreview' => [
+					'label' => 'seo.sections.preview.title',
 					'type' => 'seo-preview'
 				],
 				...$searchConsole
