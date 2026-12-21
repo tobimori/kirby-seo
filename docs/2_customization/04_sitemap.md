@@ -74,6 +74,6 @@ return [
 ];
 ```
 
-`$sitemap->create('key')` creates a sitemap group. `$index->createUrl($url)` adds a URL entry, and you can chain `->lastmod()`, `->changefreq()`, `->priority()`, and `->alternates()` on it.
+`$sitemap->create('key')` creates a sitemap group. `$index->createUrl($url)` adds a URL entry, and you can optionally chain `->lastmod()`, `->changefreq()`, `->priority()`, and `->alternates()` on it.
 
 The built-in generator does more: it filters by robots settings, respects `excludeTemplates`, handles `groupByTemplate`, and adds hreflang links for multilingual sites. You can find its source in `config/options/sitemap.php` as a reference for your own.

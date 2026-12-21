@@ -4,7 +4,6 @@ namespace tobimori\Seo\Sitemap;
 
 use DOMDocument;
 use DOMElement;
-use DOMProcessingInstruction;
 use Kirby\Cms\App;
 use Kirby\Exception\Exception;
 use Kirby\Toolkit\Collection;
@@ -38,7 +37,7 @@ class Sitemap extends Collection
 	{
 		$lastmod = 0;
 		foreach ($this as $url) {
-			$lastmod = max($lastmod, strtotime($url->lastmod()) ?: 0);
+			$lastmod = max($lastmod, strtotime($url->lastmod() ?? '') ?: 0);
 		}
 
 		if ($lastmod > 0) {
@@ -71,7 +70,8 @@ class Sitemap extends Collection
 		$root = $doc->createElement('sitemap');
 
 		/** @var DOMElement $loc */
-		$loc = $doc->createElement('loc', $this->loc());
+		$loc = $doc->createElement('loc');
+		$loc->textContent = $this->loc();
 		$root->appendChild($loc);
 
 		/** @var DOMElement $lastmod */
@@ -87,8 +87,7 @@ class Sitemap extends Collection
 	}
 
 	/**
-	 * Renders a sitemap document with the stylesheet and the
-	 * DOM nodes of the given items in the root element
+	 * Renders a sitemap document with the DOM nodes of the given items in the root element
 	 *
 	 * @param iterable<Sitemap|SitemapUrl> $items
 	 */
@@ -96,12 +95,6 @@ class Sitemap extends Collection
 	{
 		$doc = new DOMDocument('1.0', 'UTF-8');
 		$doc->formatOutput = true;
-
-		$stylesheetUrl = (string)App::instance()->url() . '/sitemap.xsl';
-
-		/** @var DOMProcessingInstruction $stylesheet */
-		$stylesheet = $doc->createProcessingInstruction('xml-stylesheet', 'type="text/xsl" href="' . $stylesheetUrl . '"');
-		$doc->appendChild($stylesheet);
 
 		/** @var DOMElement $element */
 		$element = $doc->createElementNS('http://www.sitemaps.org/schemas/sitemap/0.9', $root);

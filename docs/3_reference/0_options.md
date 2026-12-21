@@ -118,7 +118,7 @@ These are the fallback values for the last level of the [meta cascade](2_customi
 | -------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `sitemap.enabled`          | `true`                | Whether to generate a sitemap                                                                                 |
 | `sitemap.redirect`         | `true`                | Redirect `/sitemap` to `/sitemap.xml`                                                                         |
-| `sitemap.locale`           | `'en'`                | Locale for the sitemap XSL stylesheet                                                                         |
+| `sitemap.locale`           | `'en'`                | Locale for the sitemap HTML view                                                                              |
 | `sitemap.generator`        | Built-in generator    | A callable that receives a `SitemapIndex` instance. See [customizing the sitemap](2_customization/04_sitemap) |
 | `sitemap.changefreq`       | `'weekly'`            | Default change frequency. Static value or callable                                                            |
 | `sitemap.priority`         | Calculated from depth | Homepage gets `1.0`, each level deeper subtracts `0.2`, minimum `0.2`                                         |

@@ -11,9 +11,9 @@ use function array_key_exists;
 
 class SitemapUrl
 {
-	protected string $lastmod;
-	protected string $changefreq;
-	protected string $priority;
+	protected string|null $lastmod = null;
+	protected string|null $changefreq = null;
+	protected string|null $priority = null;
 	/** @var list<array<string, string>> */
 	protected array $alternates = [];
 
@@ -35,9 +35,9 @@ class SitemapUrl
 	}
 
 	/**
-	 * @return ($lastmod is null ? string : SitemapUrl)
+	 * @return ($lastmod is null ? string|null : SitemapUrl)
 	 */
-	public function lastmod(int|null $lastmod = null): SitemapUrl|string
+	public function lastmod(int|null $lastmod = null): SitemapUrl|string|null
 	{
 		if ($lastmod === null) {
 			return $this->lastmod;
@@ -48,9 +48,9 @@ class SitemapUrl
 	}
 
 	/**
-	 * @return ($changefreq is null ? string : SitemapUrl)
+	 * @return ($changefreq is null ? string|null : SitemapUrl)
 	 */
-	public function changefreq(string|null $changefreq = null): SitemapUrl|string
+	public function changefreq(string|null $changefreq = null): SitemapUrl|string|null
 	{
 		if ($changefreq === null) {
 			return $this->changefreq;
@@ -61,9 +61,9 @@ class SitemapUrl
 	}
 
 	/**
-	 * @return ($priority is null ? string : SitemapUrl)
+	 * @return ($priority is null ? string|null : SitemapUrl)
 	 */
-	public function priority(string|null $priority = null): SitemapUrl|string
+	public function priority(string|null $priority = null): SitemapUrl|string|null
 	{
 		if ($priority === null) {
 			return $this->priority;
