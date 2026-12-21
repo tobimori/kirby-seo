@@ -30,6 +30,8 @@ Each translation gets its own entry with its translated URL, and every entry lis
 
 ## Browser view
 
-If you open `https://example.com/sitemap.xml` in a browser, you'll see a styled table instead of raw XML. This is powered by an XSL stylesheet that Kirby SEO serves at `/sitemap.xsl`. On multilingual sites, each URL shows language badges linking to its alternate translations.
+If you open `https://example.com/sitemap.xml` in a browser, you'll see a styled HTML table. The same address serves the XML sitemap to crawlers. The response varies by the browser's `Sec-Fetch-Dest` header, and the HTML view is marked `noindex`. On multilingual sites, each URL shows language badges linking to its alternate translations.
 
-To see the raw XML, use `view-source:https://example.com/sitemap.xml` in your browser's address bar.
+To inspect the raw XML in a browser, follow the XML link or add `?format=xml` to the sitemap URL. You can also request it with `curl https://example.com/sitemap.xml`.
+
+Both views are generated on each request and sent with `Cache-Control: no-store`.

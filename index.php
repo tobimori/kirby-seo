@@ -70,8 +70,8 @@ App::plugin(
 			'llms' => __DIR__ . '/templates/llms.php',
 			'llms.txt' => __DIR__ . '/templates/llms.txt.php',
 			'sitemap' => __DIR__ . '/templates/sitemap.php',
-			'sitemap.xml' => __DIR__ . '/templates/sitemap.xml.php',
-			'sitemap.xsl' => __DIR__ . '/templates/sitemap.xsl.php'
+			'sitemap-html' => __DIR__ . '/templates/sitemap.html.php',
+			'sitemap.xml' => __DIR__ . '/templates/sitemap.xml.php'
 		],
 		'blueprints' => [
 			'seo' => require __DIR__ . '/blueprints/seo.php',

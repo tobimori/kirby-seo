@@ -5,6 +5,7 @@ namespace tobimori\Seo\Sitemap;
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
 use Kirby\Content\Field;
+use Kirby\Exception\Exception;
 use Kirby\Exception\NotFoundException;
 use Kirby\Toolkit\Collection;
 
@@ -68,11 +69,11 @@ class SitemapIndex extends Collection
 	}
 
 	/**
-	 * Renders the sitemap index or a single sitemap
+	 * Selects the sitemap index or a single sitemap for a page
 	 *
 	 * @throws \Kirby\Exception\NotFoundException if the requested index does not exist
 	 */
-	public function render(Page $page): string
+	public function forPage(Page $page): SitemapIndex|Sitemap
 	{
 		// There always has to be at least one index,
 		// otherwise the sitemap will fail to render
@@ -89,8 +90,9 @@ class SitemapIndex extends Collection
 
 		if ($index->isEmpty()) {
 			// If there is only one index, we do not need to render the index page
-			// @mago-expect analysis:possible-method-access-on-null
-			return $this->count() > 1 ? $this->toString() : $this->first()->toString();
+			return $this->count() > 1
+				? $this
+				: $this->first() ?? throw new Exception('[Kirby SEO] Could not find the sitemap');
 		}
 
 		$key = $index->toString();
@@ -99,6 +101,16 @@ class SitemapIndex extends Collection
 			throw new NotFoundException("[Kirby SEO] Sitemap index '{$key}' does not exist");
 		}
 
-		return $sitemap->toString();
+		return $sitemap;
+	}
+
+	/**
+	 * Renders the sitemap index or a single sitemap
+	 *
+	 * @throws \Kirby\Exception\NotFoundException if the requested index does not exist
+	 */
+	public function render(Page $page): string
+	{
+		return $this->forPage($page)->toString();
 	}
 }

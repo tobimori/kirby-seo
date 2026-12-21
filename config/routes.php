@@ -8,6 +8,7 @@ use Kirby\Http\Route;
 use Kirby\Toolkit\I18n;
 use Kirby\Toolkit\Str;
 use tobimori\Seo\Seo;
+use tobimori\Seo\Sitemap\SitemapIndex;
 
 /**
  * Answers OPTIONS and rejects other methods for an endpoint,
@@ -41,15 +42,75 @@ $methodRoutes = /** @param 'robots.active'|'sitemap.active' $option */ fn (strin
 	]
 ];
 
-$sitemapPage = fn (string|null $index = null) => Page::factory([
-	'slug' => $index ? "sitemap-{$index}" : 'sitemap',
-	'template' => 'sitemap',
+$sitemapPage = fn (string|null $index = null, bool $html = false) => Page::factory([
+	'slug' => $index !== null ? "sitemap-{$index}" : 'sitemap',
+	'template' => $html ? 'sitemap-html' : 'sitemap',
 	'model' => 'sitemap',
 	'content' => [
 		'title' => I18n::translate('seo.sitemap.title'),
 		'index' => $index
 	]
 ]);
+
+$renderSitemap = function (string|null $index = null) use ($sitemapPage): string {
+	$kirby = App::instance();
+	$response = $kirby->response();
+	/** @var array<string, string> $headers */
+	$headers = $response->headers();
+	$isDocument =
+		$kirby->request()->header('Sec-Fetch-Dest') === 'document' &&
+		$kirby->request()->query()->get('format') !== 'xml';
+	$translation = I18n::$locale;
+
+	if ($isDocument) {
+		$kirby->setCurrentTranslation(Seo::option('sitemap.locale', 'en'));
+	}
+
+	try {
+		$page = $sitemapPage($index, $isDocument);
+		// Kirby bypasses the page cache when render data is provided.
+		$content = $page->render(
+			data: ['seoSitemapIndex' => SitemapIndex::instance()],
+			contentType: $isDocument ? 'html' : 'xml'
+		);
+	} catch (NotFoundException $exception) {
+		I18n::$locale = $translation;
+		throw $exception;
+	}
+
+	/** @var array<string, string> $renderedHeaders */
+	$renderedHeaders = $response->headers();
+	$vary = ['sec-fetch-dest' => 'Sec-Fetch-Dest'];
+	foreach ([$headers, $renderedHeaders] as $source) {
+		foreach ($source as $name => $header) {
+			if (strcasecmp($name, 'Vary') === 0) {
+				foreach (explode(',', $header) as $value) {
+					$value = trim($value);
+					if ($value !== '') {
+						$vary[Str::lower($value)] = $value;
+					}
+				}
+			}
+		}
+	}
+
+	foreach (array_keys($renderedHeaders) as $name) {
+		if (
+			strcasecmp($name, 'Vary') === 0 ||
+			strcasecmp($name, 'Cache-Control') === 0 ||
+			$isDocument && strcasecmp($name, 'X-Robots-Tag') === 0
+		) {
+			$response->header($name, false);
+		}
+	}
+	$response->header('Vary', isset($vary['*']) ? '*' : implode(', ', $vary));
+	$response->header('Cache-Control', 'no-store');
+	if ($isDocument) {
+		$response->header('X-Robots-Tag', 'noindex');
+	}
+
+	return $content;
+};
 
 return [
 	[
@@ -120,32 +181,15 @@ return [
 	...$methodRoutes('sitemap', 'GET, HEAD', 'sitemap.active'),
 
 	[
-		'pattern' => 'sitemap.xsl',
-		'method' => 'GET',
-		'action' => function () use ($sitemapPage) {
-			/** @var Route $this */
-			if (!Seo::option('sitemap.active')) {
-				$this->next();
-			}
-
-			App::instance()->response()->type('text/xsl');
-			App::instance()->setCurrentTranslation(Seo::option('sitemap.locale', 'en'));
-
-			return $sitemapPage()->render(contentType: 'xsl');
-		}
-	],
-	...$methodRoutes('sitemap.xsl', 'GET', 'sitemap.active'),
-
-	[
 		'pattern' => 'sitemap.xml',
 		'method' => 'GET|HEAD',
-		'action' => function () use ($sitemapPage) {
+		'action' => function () use ($renderSitemap) {
 			/** @var Route $this */
 			if (!Seo::option('sitemap.active')) {
 				$this->next();
 			}
 
-			return $sitemapPage()->render(contentType: 'xml');
+			return $renderSitemap();
 		}
 	],
 	...$methodRoutes('sitemap.xml', 'GET, HEAD', 'sitemap.active'),
@@ -153,15 +197,14 @@ return [
 	[
 		'pattern' => 'sitemap-(:any).xml',
 		'method' => 'GET|HEAD',
-		'action' => function (string $index) use ($sitemapPage) {
+		'action' => function (string $index) use ($renderSitemap) {
 			/** @var Route $this */
 			if (!Seo::option('sitemap.active')) {
 				$this->next();
 			}
 
-			// the index is generated lazily on a cache miss and rejected there if invalid
 			try {
-				return $sitemapPage($index)->render(contentType: 'xml');
+				return $renderSitemap($index);
 			} catch (NotFoundException) {
 				$this->next();
 			}
